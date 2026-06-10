@@ -20,8 +20,8 @@ export type Appointment = {
     price: number;
     duration: number;
   };
-  date: string; // YYYY-MM-DD
-  time: string; // HH:MM
+  date: string;
+  time: string;
   price: number;
   status: AppointmentStatus;
   payment_method?: string;

@@ -28,7 +28,7 @@ const AdminLayout = () => {
 
   return (
     <SidebarProvider>
-      <div className="min-h-screen flex w-full bg-muted/10">
+      <div className="min-h-screen flex w-full bg-background text-foreground">
         {/* SIDEBAR */}
         <AdminSidebar onLogout={() => setShowLogoutDialog(true)} />
 
@@ -36,11 +36,11 @@ const AdminLayout = () => {
         <div className="flex-1 flex flex-col">
           {/* HEADER */}
           <header className="bg-card/95 backdrop-blur border-b sticky top-0 z-10">
-            <div className="px-6 py-4 flex items-center justify-between">
+            <div className="px-4 py-3 md:px-6 md:py-4 flex items-center justify-between">
               <div className="flex items-center gap-4">
                 <SidebarTrigger />
                 <div>
-                  <h1 className="text-2xl font-bold bg-gradient-to-r from-amber-600 to-amber-500 bg-clip-text text-transparent">
+                  <h1 className="text-xl md:text-2xl font-bold bg-gradient-to-r from-amber-600 to-amber-500 bg-clip-text text-transparent">
                     Syamil Dashboard
                   </h1>
                   <p className="text-xs text-muted-foreground">
@@ -62,7 +62,7 @@ const AdminLayout = () => {
           </header>
 
           {/* CONTENT */}
-          <main className="flex-1 overflow-y-auto px-6 py-6">
+          <main className="flex-1 overflow-y-auto px-4 py-4 md:px-6 md:py-6">
             <Outlet />
           </main>
         </div>

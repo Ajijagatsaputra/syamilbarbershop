@@ -21,10 +21,7 @@ const CustomersPage = () => {
 
   const fetchData = () => {
     setIsLoading(true);
-    Promise.all([
-      api.get("/customers"),
-      api.get("/appointments")
-    ])
+    Promise.all([api.get("/customers"), api.get("/appointments")])
       .then(([customersRes, appointmentsRes]) => {
         setCustomers(customersRes.data || []);
         setAppointments(appointmentsRes.data || []);
@@ -44,7 +41,8 @@ const CustomersPage = () => {
 
   const handleDelete = () => {
     if (!selected) return;
-    api.delete(`/customers/${selected.id}`)
+    api
+      .delete(`/customers/${selected.id}`)
       .then(() => {
         toast.success("Pelanggan berhasil dihapus");
         setModal(null);
@@ -58,19 +56,24 @@ const CustomersPage = () => {
 
   // Compute visits, totalSpent, lastVisit, and status for each customer
   const computedCustomers: Customer[] = customers.map((c) => {
-    const customerAppointments = appointments.filter((apt) => apt.customer_id === c.id);
+    const customerAppointments = appointments.filter(
+      (apt) => apt.customer_id === c.id,
+    );
     const validAppointments = customerAppointments.filter(
-      (apt) => apt.status === "completed" || apt.status === "confirmed"
+      (apt) => apt.status === "completed" || apt.status === "confirmed",
     );
 
     const visits = validAppointments.length;
-    const totalSpent = validAppointments.reduce((sum, apt) => sum + (apt.price || 0), 0);
+    const totalSpent = validAppointments.reduce(
+      (sum, apt) => sum + (apt.price || 0),
+      0,
+    );
 
     // Get last visit date
     let lastVisit = "-";
     if (validAppointments.length > 0) {
       const dates = validAppointments.map((apt) => new Date(apt.date));
-      const latestDate = new Date(Math.max(...dates.map(d => d.getTime())));
+      const latestDate = new Date(Math.max(...dates.map((d) => d.getTime())));
       lastVisit = latestDate.toISOString().split("T")[0];
     }
 
@@ -91,7 +94,7 @@ const CustomersPage = () => {
     (c) =>
       c.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
       c.phone.includes(searchQuery) ||
-      c.email.toLowerCase().includes(searchQuery.toLowerCase())
+      c.email.toLowerCase().includes(searchQuery.toLowerCase()),
   );
 
   return (
@@ -127,9 +130,13 @@ const CustomersPage = () => {
           {/* LIST */}
           <div className="grid gap-4">
             {isLoading ? (
-              <div className="text-center py-8 text-muted-foreground">Memuat data pelanggan...</div>
+              <div className="text-center py-8 text-muted-foreground">
+                Memuat data pelanggan...
+              </div>
             ) : filteredCustomers.length === 0 ? (
-              <div className="text-center py-8 text-muted-foreground">Tidak ada data pelanggan.</div>
+              <div className="text-center py-8 text-muted-foreground">
+                Tidak ada data pelanggan.
+              </div>
             ) : (
               filteredCustomers.map((customer) => (
                 <Card
@@ -157,7 +164,7 @@ const CustomersPage = () => {
                       </div>
                     </div>
 
-                    <div className="flex items-center justify-between lg:justify-end gap-6">
+                    <div className="flex flex-wrap items-center justify-between lg:justify-end gap-4 sm:gap-6 w-full lg:w-auto">
                       <div className="text-center min-w-[60px]">
                         <p className="text-xl font-bold text-purple-600">
                           {customer.visits}
@@ -169,7 +176,9 @@ const CustomersPage = () => {
                         <p className="text-lg font-bold text-green-600">
                           Rp {customer.totalSpent.toLocaleString("id-ID")}
                         </p>
-                        <p className="text-xs text-muted-foreground">Total Spent</p>
+                        <p className="text-xs text-muted-foreground">
+                          Total Spent
+                        </p>
                       </div>
 
                       <div className="flex gap-2">

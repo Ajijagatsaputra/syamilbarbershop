@@ -43,14 +43,14 @@ All colors MUST be HSL.
     --shadow-gold: 0 10px 40px -10px hsl(43 96% 56% / 0.3);
     --shadow-elegant: 0 20px 60px -15px hsl(0 0% 0% / 0.5);
 
-    --sidebar-background: 0 0% 98%;
-    --sidebar-foreground: 240 5.3% 26.1%;
-    --sidebar-primary: 240 5.9% 10%;
-    --sidebar-primary-foreground: 0 0% 98%;
-    --sidebar-accent: 240 4.8% 95.9%;
-    --sidebar-accent-foreground: 240 5.9% 10%;
-    --sidebar-border: 220 13% 91%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --sidebar-background: 0 0% 7%;
+    --sidebar-foreground: 40 10% 96%;
+    --sidebar-primary: 43 96% 56%;
+    --sidebar-primary-foreground: 0 0% 10%;
+    --sidebar-accent: 0 0% 12%;
+    --sidebar-accent-foreground: 43 96% 56%;
+    --sidebar-border: 0 0% 15%;
+    --sidebar-ring: 43 96% 56%;
   }
 }
 
