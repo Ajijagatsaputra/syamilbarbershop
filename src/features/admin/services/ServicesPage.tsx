@@ -17,7 +17,8 @@ const ServicesPage = () => {
   const { toast } = useToast();
 
   const fetchServices = () => {
-    api.get("/services")
+    api
+      .get("/services")
       .then((response) => setServices(response.data))
       .catch((error) => console.error("Error fetching services:", error));
   };
@@ -27,125 +28,175 @@ const ServicesPage = () => {
   }, []);
 
   const handleCreate = (data: Partial<Service>) => {
-    api.post("/services", data)
+    api
+      .post("/services", data)
       .then(() => {
-        toast({ title: "Success", description: "Service created successfully" });
+        toast({
+          title: "Success",
+          description: "Service created successfully",
+        });
         setModal(null);
         fetchServices();
       })
       .catch((error) => {
-        toast({ variant: "destructive", title: "Error", description: error.response?.data?.error || "Failed to create service" });
+        toast({
+          variant: "destructive",
+          title: "Error",
+          description:
+            error.response?.data?.error || "Failed to create service",
+        });
       });
   };
 
   const handleEdit = (data: Partial<Service>) => {
     if (!selected) return;
-    api.put(`/services/${selected.id}`, data)
+    api
+      .put(`/services/${selected.id}`, data)
       .then(() => {
-        toast({ title: "Success", description: "Service updated successfully" });
+        toast({
+          title: "Success",
+          description: "Service updated successfully",
+        });
         setModal(null);
         fetchServices();
       })
       .catch((error) => {
-        toast({ variant: "destructive", title: "Error", description: error.response?.data?.error || "Failed to update service" });
+        toast({
+          variant: "destructive",
+          title: "Error",
+          description:
+            error.response?.data?.error || "Failed to update service",
+        });
       });
   };
 
   const handleDelete = () => {
     if (!selected) return;
-    api.delete(`/services/${selected.id}`)
+    api
+      .delete(`/services/${selected.id}`)
       .then(() => {
-        toast({ title: "Success", description: "Service deleted successfully" });
+        toast({
+          title: "Success",
+          description: "Service deleted successfully",
+        });
         setModal(null);
         fetchServices();
       })
       .catch((error) => {
-        toast({ variant: "destructive", title: "Error", description: error.response?.data?.error || "Failed to delete service" });
+        toast({
+          variant: "destructive",
+          title: "Error",
+          description:
+            error.response?.data?.error || "Failed to delete service",
+        });
       });
   };
 
   return (
-    <div className="space-y-4">
-      <Card className="p-4 lg:p-6 bg-card border-border/40">
+    <div className="space-y-6">
+      <Card className="p-5 md:p-6 bg-card border-border/40 rounded-xl shadow-sm">
         {/* HEADER */}
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6">
-          <h2 className="text-xl lg:text-2xl font-bold flex items-center gap-2">
-            <Scissors className="h-6 w-6 text-amber-500" />
-            Services Management
-          </h2>
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 bg-amber-500/10 rounded-xl flex items-center justify-center text-amber-500 shrink-0">
+              <Scissors className="h-5 w-5" />
+            </div>
+            <div>
+              <h2 className="text-lg font-bold tracking-tight">
+                Katalog Layanan
+              </h2>
+              <p className="text-xs text-muted-foreground">
+                Kelola harga, durasi, dan kategori layanan barbershop
+              </p>
+            </div>
+          </div>
 
           <Button
             onClick={() => setModal("create")}
-            className="bg-gradient-to-r from-amber-500 to-amber-600 text-white shadow-lg"
+            className="bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white rounded-xl text-xs shadow-md transition-all duration-200 hover:scale-[1.02] shrink-0"
           >
             <Plus className="h-4 w-4 mr-2" />
-            Add Service
+            Tambah Layanan
           </Button>
         </div>
 
         {/* GRID */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {services.map((service) => (
             <Card
               key={service.id}
-              className="p-5 bg-gradient-to-br from-card to-muted/30 hover:shadow-lg transition-all"
+              className="p-5 bg-muted/20 border border-border/30 hover:border-amber-500/20 rounded-xl hover:shadow-md hover:bg-muted/40 transition-all duration-300 relative overflow-hidden group flex flex-col justify-between"
             >
-              <div className="flex items-start justify-between mb-3">
-                <div className="w-12 h-12 bg-amber-500 rounded-xl flex items-center justify-center">
-                  <Scissors className="h-6 w-6 text-white" />
-                </div>
+              <div className="absolute top-0 right-0 w-20 h-20 bg-amber-500/5 rounded-bl-full group-hover:bg-amber-500/10 transition-colors" />
 
-                <span className="px-2 py-1 bg-green-500/20 text-green-600 text-xs rounded-full">
-                  {service.status}
-                </span>
-              </div>
+              <div>
+                <div className="flex items-start justify-between mb-4">
+                  <div className="w-12 h-12 bg-gradient-to-br from-amber-500 to-amber-600 rounded-xl flex items-center justify-center shadow-gold transition-transform duration-300 group-hover:rotate-6">
+                    <Scissors className="h-5 w-5 text-white" />
+                  </div>
 
-              <h3 className="font-bold text-lg mb-2">{service.name}</h3>
-
-              <div className="space-y-2 mb-4 text-sm">
-                <div className="flex justify-between">
-                  <span className="text-muted-foreground">Price</span>
-                  <span className="font-semibold text-green-600">
-                    Rp {service.price.toLocaleString("id-ID")}
+                  <span
+                    className={`px-2.5 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider border ${
+                      service.status === "active"
+                        ? "bg-emerald-500/10 text-emerald-500 border-emerald-500/20"
+                        : "bg-rose-500/10 text-rose-500 border-rose-500/20"
+                    }`}
+                  >
+                    {service.status}
                   </span>
                 </div>
 
-                <div className="flex justify-between">
-                  <span className="text-muted-foreground">Duration</span>
-                  <span>{service.duration} min</span>
-                </div>
+                <h3 className="font-semibold text-base text-foreground mb-3 leading-tight group-hover:text-amber-500 transition-colors">
+                  {service.name}
+                </h3>
 
-                <div className="flex justify-between">
-                  <span className="text-muted-foreground">Category</span>
-                  <span className="px-2 bg-amber-500/20 text-amber-600 rounded-full text-xs">
-                    {service.category}
-                  </span>
+                <div className="space-y-2 mb-6 text-xs border-b border-border/20 pb-4">
+                  <div className="flex justify-between items-center">
+                    <span className="text-muted-foreground">Harga</span>
+                    <span className="font-bold text-amber-500 text-sm">
+                      Rp {service.price.toLocaleString("id-ID")}
+                    </span>
+                  </div>
+
+                  <div className="flex justify-between items-center">
+                    <span className="text-muted-foreground">Durasi</span>
+                    <span className="font-semibold text-foreground">
+                      {service.duration} menit
+                    </span>
+                  </div>
+
+                  <div className="flex justify-between items-center">
+                    <span className="text-muted-foreground">Kategori</span>
+                    <span className="px-2 py-0.5 bg-amber-500/10 text-amber-500 border border-amber-500/20 rounded-full text-[10px] font-medium uppercase tracking-wider">
+                      {service.category}
+                    </span>
+                  </div>
                 </div>
               </div>
 
-              <div className="flex gap-2 pt-3 border-t">
+              <div className="flex gap-2">
                 <Button
                   size="sm"
                   variant="outline"
-                  className="flex-1"
+                  className="flex-1 rounded-xl text-xs border-border/40 hover:bg-amber-500/10 hover:text-amber-500 hover:border-amber-500/20 transition-all duration-200"
                   onClick={() => {
                     setSelected(service);
                     setModal("edit");
                   }}
                 >
-                  <Edit className="h-3 w-3 mr-1" /> Edit
+                  <Edit className="h-3.5 w-3.5 mr-1.5" /> Edit
                 </Button>
 
                 <Button
                   size="sm"
                   variant="outline"
-                  className="flex-1 text-red-600"
+                  className="flex-1 rounded-xl text-xs border-border/40 text-rose-500 hover:bg-rose-500/10 hover:text-rose-500 hover:border-rose-500/20 transition-all duration-200"
                   onClick={() => {
                     setSelected(service);
                     setModal("delete");
                   }}
                 >
-                  <Trash2 className="h-3 w-3 mr-1" /> Delete
+                  <Trash2 className="h-3.5 w-3.5 mr-1.5" /> Hapus
                 </Button>
               </div>
             </Card>

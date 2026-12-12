@@ -1,7 +1,18 @@
 import { useState, useEffect } from "react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Users, Mail, Phone, Plus, Edit, Eye, Trash2 } from "lucide-react";
+import { Input } from "@/components/ui/input";
+import {
+  Users,
+  Mail,
+  Phone,
+  Plus,
+  Edit,
+  Eye,
+  Trash2,
+  Search,
+  Calendar,
+} from "lucide-react";
 import api from "@/services/api";
 import { toast } from "sonner";
 
@@ -99,30 +110,39 @@ const CustomersPage = () => {
 
   return (
     <>
-      <div className="space-y-4">
-        <Card className="p-4 lg:p-6 bg-card border-border/40">
+      <div className="space-y-6">
+        <Card className="p-5 md:p-6 bg-card border-border/40 rounded-xl shadow-sm">
           {/* HEADER */}
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6">
-            <h2 className="text-xl lg:text-2xl font-bold flex items-center gap-2">
-              <Users className="h-6 w-6 text-purple-500" />
-              Customer Management
-            </h2>
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 bg-purple-500/10 rounded-xl flex items-center justify-center text-purple-500 shrink-0">
+                <Users className="h-5 w-5" />
+              </div>
+              <div>
+                <h2 className="text-lg font-bold tracking-tight">Pelanggan</h2>
+                <p className="text-xs text-muted-foreground">
+                  Kelola basis data dan riwayat kunjungan pelanggan
+                </p>
+              </div>
+            </div>
 
-            <div className="flex flex-col sm:flex-row gap-2">
-              <input
-                type="text"
-                placeholder="Search customers..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="px-3 py-2 bg-background border border-border/40 rounded-md text-sm outline-none focus:border-purple-500 w-full sm:w-64"
-              />
+            <div className="flex flex-col sm:flex-row gap-3">
+              <div className="relative w-full sm:w-64">
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                <Input
+                  placeholder="Cari pelanggan..."
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  className="pl-9 bg-background border-border/40 rounded-xl text-xs focus-visible:ring-1 focus-visible:ring-purple-500 focus-visible:border-purple-500 transition duration-200"
+                />
+              </div>
 
               <Button
                 onClick={() => setModal("create")}
-                className="bg-gradient-to-r from-purple-500 to-purple-600 text-white shrink-0"
+                className="bg-gradient-to-r from-purple-500 to-indigo-600 hover:from-purple-600 hover:to-indigo-700 text-white rounded-xl text-xs shadow-md transition-all duration-200 hover:scale-[1.02] shrink-0"
               >
                 <Plus className="h-4 w-4 mr-2" />
-                Add Customer
+                Tambah Pelanggan
               </Button>
             </div>
           </div>
@@ -130,88 +150,101 @@ const CustomersPage = () => {
           {/* LIST */}
           <div className="grid gap-4">
             {isLoading ? (
-              <div className="text-center py-8 text-muted-foreground">
-                Memuat data pelanggan...
+              <div className="flex flex-col items-center justify-center py-20 space-y-4">
+                <div className="w-8 h-8 border-3 border-purple-500 border-t-transparent rounded-full animate-spin" />
+                <p className="text-xs text-muted-foreground animate-pulse">
+                  Memuat data pelanggan...
+                </p>
               </div>
             ) : filteredCustomers.length === 0 ? (
-              <div className="text-center py-8 text-muted-foreground">
-                Tidak ada data pelanggan.
+              <div className="flex flex-col items-center justify-center py-16 text-muted-foreground">
+                <Users className="h-10 w-10 text-muted-foreground/20 mb-2" />
+                <p className="text-xs">Tidak ada data pelanggan ditemukan.</p>
               </div>
             ) : (
               filteredCustomers.map((customer) => (
                 <Card
                   key={customer.id}
-                  className="p-4 bg-muted/30 border-border/40 hover:shadow-md transition"
+                  className="p-4 bg-muted/30 border border-border/30 hover:border-purple-500/20 rounded-xl hover:shadow-sm hover:bg-muted/50 transition-all duration-200 group"
                 >
-                  <div className="flex flex-col lg:flex-row justify-between gap-4">
+                  <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4">
                     <div className="flex items-center gap-4">
-                      <div className="w-12 h-12 bg-purple-500 rounded-full flex items-center justify-center text-white font-bold shrink-0">
+                      <div className="w-12 h-12 bg-gradient-to-br from-purple-500 to-indigo-600 rounded-full flex items-center justify-center text-white font-bold text-sm shrink-0 shadow-sm uppercase transition-transform duration-300 group-hover:scale-105">
                         {customer.name.charAt(0)}
                       </div>
 
-                      <div>
-                        <h3 className="font-bold">{customer.name}</h3>
-                        <div className="flex flex-wrap gap-x-3 gap-y-1 text-sm text-muted-foreground">
-                          <span className="flex items-center gap-1">
-                            <Mail className="h-3 w-3" />
+                      <div className="space-y-1">
+                        <h3 className="font-semibold text-sm text-foreground leading-none">
+                          {customer.name}
+                        </h3>
+                        <div className="flex flex-wrap gap-x-3 gap-y-1 text-xs text-muted-foreground">
+                          <span className="flex items-center gap-1.5">
+                            <Mail className="h-3.5 w-3.5" />
                             {customer.email}
                           </span>
-                          <span className="flex items-center gap-1">
-                            <Phone className="h-3 w-3" />
+                          <span className="flex items-center gap-1.5">
+                            <Phone className="h-3.5 w-3.5" />
                             {customer.phone}
                           </span>
                         </div>
                       </div>
                     </div>
 
-                    <div className="flex flex-wrap items-center justify-between lg:justify-end gap-4 sm:gap-6 w-full lg:w-auto">
-                      <div className="text-center min-w-[60px]">
-                        <p className="text-xl font-bold text-purple-600">
+                    <div className="flex flex-wrap items-center justify-between lg:justify-end gap-6 sm:gap-8 w-full lg:w-auto pt-3 lg:pt-0 border-t lg:border-t-0 border-border/20">
+                      <div className="text-center min-w-[70px]">
+                        <p className="text-lg font-bold text-purple-500">
                           {customer.visits}
                         </p>
-                        <p className="text-xs text-muted-foreground">Visits</p>
+                        <p className="text-[10px] text-muted-foreground uppercase font-semibold">
+                          Kunjungan
+                        </p>
                       </div>
 
-                      <div className="text-center min-w-[100px]">
-                        <p className="text-lg font-bold text-green-600">
+                      <div className="text-center min-w-[110px]">
+                        <p className="text-base font-bold text-emerald-500">
                           Rp {customer.totalSpent.toLocaleString("id-ID")}
                         </p>
-                        <p className="text-xs text-muted-foreground">
-                          Total Spent
+                        <p className="text-[10px] text-muted-foreground uppercase font-semibold">
+                          Total Belanja
                         </p>
                       </div>
 
-                      <div className="flex gap-2">
+                      <div className="flex gap-1.5 w-full sm:w-auto justify-end">
                         <Button
-                          size="sm"
-                          variant="outline"
+                          size="icon"
+                          variant="ghost"
                           onClick={() => {
                             setSelected(customer);
                             setModal("view");
                           }}
+                          className="h-8 w-8 rounded-lg hover:bg-muted text-muted-foreground hover:text-foreground transition-all duration-200"
+                          title="Detail"
                         >
                           <Eye className="h-4 w-4" />
                         </Button>
 
                         <Button
-                          size="sm"
-                          variant="outline"
+                          size="icon"
+                          variant="ghost"
                           onClick={() => {
                             setSelected(customer);
                             setModal("edit");
                           }}
+                          className="h-8 w-8 rounded-lg hover:bg-purple-500/10 text-muted-foreground hover:text-purple-500 transition-all duration-200"
+                          title="Edit"
                         >
                           <Edit className="h-4 w-4" />
                         </Button>
 
                         <Button
-                          size="sm"
-                          variant="outline"
-                          className="text-red-600 hover:bg-red-500/10 hover:text-red-700"
+                          size="icon"
+                          variant="ghost"
+                          className="h-8 w-8 rounded-lg hover:bg-rose-500/10 text-muted-foreground hover:text-rose-500 transition-all duration-200"
                           onClick={() => {
                             setSelected(customer);
                             setModal("delete");
                           }}
+                          title="Hapus"
                         >
                           <Trash2 className="h-4 w-4" />
                         </Button>

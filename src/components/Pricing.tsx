@@ -1,212 +1,313 @@
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Check, Star, Sparkles, Crown, Zap } from "lucide-react";
+import {
+  Check,
+  Star,
+  Sparkles,
+  Crown,
+  Zap,
+  ArrowRight,
+  Clock,
+  ShieldCheck,
+  Scissors,
+  Flame,
+} from "lucide-react";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
+import { Link } from "react-router-dom";
+import haircutImg from "@/assets/service-haircut.jpg";
+import beardImg from "@/assets/service-beard.jpg";
+import stylingImg from "@/assets/service-styling.jpg";
 
 const pricingPlans = [
   {
-    name: "Basic",
-    price: "35K",
-    description: "Sempurna untuk perawatan rutin",
-    icon: Sparkles,
+    id: "basic",
+    name: "Gentleman Basic",
+    subtitle: "Perawatan Rutin & Cepat",
+    price: "35.000",
+    originalPrice: "45.000",
+    duration: "30 Menit",
+    rating: "4.8",
+    description:
+      "Pilihan tepat untuk tampil rapi dan segar setiap minggu dengan presisi barber profesional.",
+    image: stylingImg,
+    icon: Scissors,
+    badge: "HEMAT",
     features: [
-      "Classic Haircut",
-      "Hair Wash",
-      "Basic Styling",
-      "Consultation",
+      "Classic / Modern Haircut",
+      "Refreshing Hair Wash",
+      "Aplikasi Hair Tonic & Pomade",
+      "Konsultasi Bentuk Wajah",
     ],
-    color: "from-blue-500 to-blue-600",
-    glowColor: "blue-500",
-    shadowColor: "shadow-blue-500/20",
-    borderHover: "hover:border-blue-500/50",
+    accentClass: "from-zinc-200 via-zinc-100 to-zinc-400",
+    badgeClass: "bg-zinc-800/90 text-zinc-200 border-zinc-700",
   },
   {
-    name: "Premium",
-    price: "50K",
-    description: "Paling diminati pelanggan kami",
+    id: "premium",
+    name: "Executive Premium",
+    subtitle: "Pilihan Paling Diminati",
+    price: "50.000",
+    originalPrice: "65.000",
+    duration: "45 Menit",
+    rating: "5.0",
+    description:
+      "Kombinasi potong rambut dan perawatan jenggot lengkap dengan relaksasi maksimal.",
+    image: haircutImg,
     icon: Star,
-    features: [
-      "Premium Haircut",
-      "Beard Grooming",
-      "Premium Styling",
-      "Hair Treatment",
-      "Consultation",
-      "Free Drink",
-    ],
     popular: true,
-    color: "from-yellow-500 to-yellow-600",
-    glowColor: "yellow-500",
-    shadowColor: "shadow-yellow-500/30",
-    borderHover: "hover:border-yellow-500",
+    badge: "TERPOPULER",
+    features: [
+      "Premium Precision Haircut",
+      "Beard Grooming & Shaving",
+      "Hot Towel Relaxation",
+      "Hair Wash & Scalp Massage",
+      "Premium Clay / Pomade Styling",
+      "Gratis Minuman Dingin",
+    ],
+    accentClass: "from-amber-400 via-yellow-500 to-orange-500",
+    badgeClass: "bg-amber-500 text-zinc-950 border-amber-400",
   },
   {
-    name: "Signature",
-    price: "75K",
-    description: "Pengalaman barbershop terlengkap",
+    id: "signature",
+    name: "Royal Signature",
+    subtitle: "Pengalaman Grooming VIP",
+    price: "75.000",
+    originalPrice: "95.000",
+    duration: "60 Menit",
+    rating: "4.9",
+    description:
+      "Perawatan raja dari ujung rambut hingga wajah untuk penampilan sempurna tanpa kompromi.",
+    image: beardImg,
     icon: Crown,
+    badge: "VIP TREATMENT",
     features: [
-      "Signature Haircut",
-      "Complete Beard Service",
-      "Premium Styling",
-      "Hair & Scalp Treatment",
-      "Face Massage",
-      "Free Drink & Snack",
-      "Priority Booking",
+      "Signature Director's Haircut",
+      "Full Beard Sculpting & Hot Towel",
+      "Hair & Scalp Spa Treatment",
+      "Face Acupressure & Masker Wajah",
+      "Premium Styling & Hair Vitamin",
+      "Gratis Minuman & Snack VIP",
+      "Prioritas Antrean Booking",
     ],
-    color: "from-purple-500 to-purple-600",
-    glowColor: "purple-500",
-    shadowColor: "shadow-purple-500/20",
-    borderHover: "hover:border-purple-500/50",
+    accentClass: "from-amber-300 via-amber-500 to-yellow-600",
+    badgeClass: "bg-amber-500/20 text-amber-300 border-amber-500/40",
   },
 ];
 
 const Pricing = () => {
-  const { ref: headRef, isVisible: headVisible } = useScrollAnimation({ threshold: 0.3 });
-  const { ref: cardsRef, isVisible: cardsVisible } = useScrollAnimation({ threshold: 0.1 });
-  const { ref: bottomRef, isVisible: bottomVisible } = useScrollAnimation({ threshold: 0.4 });
+  const { ref: headRef, isVisible: headVisible } = useScrollAnimation({
+    threshold: 0.2,
+  });
+  const { ref: cardsRef, isVisible: cardsVisible } = useScrollAnimation({
+    threshold: 0.1,
+  });
+  const { ref: bottomRef, isVisible: bottomVisible } = useScrollAnimation({
+    threshold: 0.3,
+  });
 
   return (
-    <section id="pricing" className="py-24 bg-black relative overflow-hidden">
-      {/* Background Pattern */}
-      <div className="absolute inset-0 opacity-[0.03]"
-        style={{ backgroundImage: `repeating-linear-gradient(45deg, transparent, transparent 35px, rgba(255,255,255,.1) 35px, rgba(255,255,255,.1) 70px)` }}
+    <section
+      id="pricing"
+      className="py-24 bg-zinc-950 relative overflow-hidden"
+    >
+      {/* Subtle Luxury Grid & Radial Glow */}
+      <div
+        className="absolute inset-0 opacity-[0.03] pointer-events-none"
+        style={{
+          backgroundImage: `radial-gradient(circle at 1px 1px, rgba(255,255,255,0.8) 1px, transparent 0)`,
+          backgroundSize: "32px 32px",
+        }}
       />
-
-      {/* Animated Gradient Orbs */}
-      <div className="absolute top-0 left-1/4 w-96 h-96 bg-yellow-500/10 rounded-full blur-3xl animate-orb-pulse pointer-events-none" />
-      <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl animate-orb-pulse-delay pointer-events-none" />
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-blue-500/5 rounded-full blur-3xl animate-orb-pulse pointer-events-none" />
+      <div className="absolute top-10 left-1/2 -translate-x-1/2 w-[700px] h-[350px] bg-amber-500/10 rounded-full blur-[140px] pointer-events-none" />
+      <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-orange-500/5 rounded-full blur-[120px] pointer-events-none" />
 
       <div className="container px-4 relative z-10">
-        {/* ── Header ── */}
+        {/* ── Section Header ── */}
         <div
           ref={headRef as React.RefObject<HTMLDivElement>}
-          className={`text-center mb-16 transition-all duration-700 ${
-            headVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
+          className={`text-center max-w-3xl mx-auto mb-16 transition-all duration-700 ${
+            headVisible
+              ? "opacity-100 translate-y-0"
+              : "opacity-0 translate-y-10"
           }`}
         >
-          <span className="inline-block px-4 py-1.5 bg-yellow-500/10 border border-yellow-500/20 rounded-full text-yellow-500 text-sm font-semibold tracking-wider uppercase mb-4">
-            Harga Terbaik
-          </span>
-          <h2 className="text-4xl md:text-6xl font-bold text-white mt-4 mb-6">
-            PAKET{" "}
-            <span className="animate-shimmer-text">LAYANAN</span>
-          </h2>
-          <p className="text-xl text-zinc-400 max-w-2xl mx-auto">
-            Pilih paket yang sesuai dengan kebutuhan dan budget Anda
-          </p>
-          <div className="flex items-center justify-center gap-3 mt-6">
-            <div className="w-16 h-px bg-gradient-to-r from-transparent to-yellow-500" />
-            <div className="w-2 h-2 rounded-full bg-yellow-500 animate-pulse" />
-            <div className="w-16 h-px bg-gradient-to-l from-transparent to-yellow-500" />
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-amber-500/10 border border-amber-500/25 rounded-full text-amber-400 text-xs font-bold tracking-widest uppercase mb-5">
+            <Sparkles className="w-3.5 h-3.5" />
+            Investasi Penampilan Terbaik
           </div>
+          <h2 className="text-4xl sm:text-5xl md:text-6xl font-display font-bold text-white tracking-wide mb-4">
+            PAKET <span className="animate-shimmer-text">LAYANAN EKSKLUSIF</span>
+          </h2>
+          <p className="text-base sm:text-lg text-zinc-400 leading-relaxed">
+            Pilih paket perawatan yang dirancang sesuai gaya dan kebutuhan Anda.
+            Semua paket ditangani oleh capster berpengalaman dengan peralatan steril.
+          </p>
         </div>
 
-        {/* ── Pricing Cards ── */}
+        {/* ── Pricing Cards Grid ── */}
         <div
           ref={cardsRef as React.RefObject<HTMLDivElement>}
-          className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 max-w-7xl mx-auto"
+          className="grid lg:grid-cols-3 gap-7 lg:gap-8 max-w-7xl mx-auto items-stretch"
         >
           {pricingPlans.map((plan, index) => {
             const IconComponent = plan.icon;
             return (
               <Card
-                key={index}
-                className={`relative bg-zinc-900 border-2 transition-all duration-500 hover:scale-[1.03] group overflow-hidden
-                  ${plan.popular
-                    ? "border-yellow-500 lg:scale-105 shadow-2xl shadow-yellow-500/20"
-                    : `border-zinc-800 ${plan.borderHover} hover:shadow-xl`
-                  }
-                  ${cardsVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-16"}
-                `}
-                style={{ transitionDelay: `${index * 0.15}s`, transitionDuration: "0.7s" }}
+                key={plan.id}
+                className={`group relative flex flex-col justify-between bg-zinc-900/75 backdrop-blur-xl rounded-3xl overflow-hidden transition-all duration-500 hover:-translate-y-2 ${
+                  plan.popular
+                    ? "border-2 border-amber-500 shadow-[0_20px_60px_-15px_rgba(245,158,11,0.3)] lg:-my-3 z-20"
+                    : "border border-zinc-800/90 hover:border-amber-500/40 shadow-2xl"
+                } ${
+                  cardsVisible
+                    ? "opacity-100 translate-y-0"
+                    : "opacity-0 translate-y-16"
+                }`}
+                style={{
+                  transitionDelay: `${index * 0.12}s`,
+                }}
               >
-                {/* Popular Badge */}
-                {plan.popular && (
-                  <div className="absolute -top-0 -right-0 w-32 h-32 overflow-hidden">
-                    <div className="absolute top-6 -right-8 w-40 bg-gradient-to-r from-yellow-500 to-yellow-600 text-black text-xs font-bold py-1.5 text-center rotate-45 shadow-lg">
-                      POPULER
-                    </div>
-                  </div>
-                )}
+                <div>
+                  {/* Visual Image Header Banner */}
+                  <div className="relative h-44 overflow-hidden">
+                    <img
+                      src={plan.image}
+                      alt={plan.name}
+                      className="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-700"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-zinc-900 via-zinc-900/70 to-zinc-950/30" />
 
-                {/* Hover gradient bg */}
-                <div className={`absolute inset-0 bg-gradient-to-br ${plan.color} opacity-0 group-hover:opacity-[0.07] transition-opacity duration-500`} />
-
-                {/* Glow on hover */}
-                <div
-                  className={`absolute inset-0 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none`}
-                  style={{
-                    boxShadow: plan.popular
-                      ? `inset 0 0 40px hsl(43 96% 56% / 0.1)`
-                      : undefined,
-                  }}
-                />
-
-                <div className="relative p-8">
-                  {/* Icon & Title */}
-                  <div className="text-center mb-6">
-                    <div
-                      className={`inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br ${plan.color}
-                        shadow-lg ${plan.shadowColor} mb-4 group-hover:scale-110 group-hover:rotate-3
-                        transition-all duration-300`}
-                    >
-                      <IconComponent className="w-8 h-8 text-white" />
-                    </div>
-                    <h3 className="text-2xl font-bold text-white mb-2">{plan.name}</h3>
-                    <p className="text-sm text-zinc-400">{plan.description}</p>
-                  </div>
-
-                  {/* Price */}
-                  <div className="text-center mb-8 py-6 border-y border-zinc-800">
-                    <div className="flex items-baseline justify-center gap-1">
-                      <span className="text-sm text-zinc-500 font-medium">Rp</span>
+                    {/* Top Floating Badges */}
+                    <div className="absolute top-4 inset-x-4 flex items-center justify-between gap-2">
                       <span
-                        className={`text-5xl font-bold bg-gradient-to-br ${plan.color} bg-clip-text text-transparent`}
+                        className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold tracking-wider uppercase border backdrop-blur-md shadow-lg ${plan.badgeClass}`}
                       >
-                        {plan.price}
+                        {plan.popular && <Flame className="w-3.5 h-3.5 fill-current" />}
+                        {plan.badge}
                       </span>
+
+                      <div className="flex items-center gap-2">
+                        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-zinc-950/80 text-zinc-200 border border-zinc-800 backdrop-blur-md">
+                          <Clock className="w-3 h-3 text-amber-400" />
+                          {plan.duration}
+                        </span>
+                        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-zinc-950/80 text-amber-400 border border-zinc-800 backdrop-blur-md">
+                          <Star className="w-3 h-3 fill-amber-400" />
+                          {plan.rating}
+                        </span>
+                      </div>
                     </div>
-                    <p className="text-xs text-zinc-500 mt-2">per kunjungan</p>
+
+                    {/* Plan Icon & Title Overlay */}
+                    <div className="absolute bottom-3 inset-x-6 flex items-end justify-between">
+                      <div>
+                        <p className="text-xs font-semibold uppercase tracking-widest text-amber-400 mb-0.5">
+                          {plan.subtitle}
+                        </p>
+                        <h3 className="text-2xl font-bold text-white tracking-tight">
+                          {plan.name}
+                        </h3>
+                      </div>
+                      <div
+                        className={`w-12 h-12 rounded-2xl flex items-center justify-center shadow-lg border transition-transform duration-300 group-hover:scale-110 ${
+                          plan.popular
+                            ? "bg-gradient-to-br from-amber-400 to-orange-500 text-zinc-950 border-amber-300"
+                            : "bg-zinc-800/90 text-amber-400 border-zinc-700"
+                        }`}
+                      >
+                        <IconComponent className="w-6 h-6" />
+                      </div>
+                    </div>
                   </div>
 
-                  {/* Features */}
-                  <ul className="space-y-3 mb-8">
-                    {plan.features.map((feature, idx) => (
-                      <li
-                        key={idx}
-                        className="flex items-start gap-3 group/item"
-                        style={{ transitionDelay: `${idx * 0.05}s` }}
-                      >
-                        <div
-                          className={`flex-shrink-0 w-5 h-5 rounded-full bg-gradient-to-br ${plan.color}
-                            flex items-center justify-center mt-0.5 group-hover/item:scale-110 transition-transform`}
-                        >
-                          <Check className="w-3 h-3 text-white" />
-                        </div>
-                        <span className="text-zinc-300 text-sm leading-relaxed group-hover/item:text-white transition-colors">
-                          {feature}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
+                  {/* Body Content */}
+                  <div className="p-6 sm:p-7">
+                    <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed mb-6">
+                      {plan.description}
+                    </p>
 
-                  {/* CTA */}
+                    {/* Modern Price Box */}
+                    <div
+                      className={`p-4 sm:p-5 rounded-2xl border mb-6 relative overflow-hidden ${
+                        plan.popular
+                          ? "bg-gradient-to-br from-amber-500/15 via-amber-500/5 to-zinc-950 border-amber-500/40"
+                          : "bg-zinc-950/70 border-zinc-800/80"
+                      }`}
+                    >
+                      <div className="flex items-end justify-between gap-2">
+                        <div>
+                          <div className="flex items-center gap-2 mb-1">
+                            <span className="text-xs text-zinc-500 line-through">
+                              Rp {plan.originalPrice}
+                            </span>
+                            <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                              Harga Spesial
+                            </span>
+                          </div>
+                          <div className="flex items-baseline gap-1">
+                            <span className="text-sm font-bold text-zinc-400">
+                              Rp
+                            </span>
+                            <span
+                              className={`text-3xl sm:text-4xl font-extrabold tracking-tight bg-gradient-to-r ${plan.accentClass} bg-clip-text text-transparent`}
+                            >
+                              {plan.price}
+                            </span>
+                          </div>
+                        </div>
+                        <span className="text-[11px] text-zinc-400 font-medium">
+                          / kunjungan
+                        </span>
+                      </div>
+                    </div>
+
+                    {/* Features Checklist */}
+                    <div className="space-y-3 mb-6">
+                      <p className="text-xs font-bold uppercase tracking-wider text-zinc-400">
+                        Termasuk dalam paket:
+                      </p>
+                      <ul className="space-y-2.5">
+                        {plan.features.map((feature, idx) => (
+                          <li
+                            key={idx}
+                            className="flex items-center gap-3 text-sm text-zinc-300 group/item"
+                          >
+                            <div
+                              className={`w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0 transition-transform group-hover/item:scale-110 ${
+                                plan.popular
+                                  ? "bg-amber-500 text-zinc-950"
+                                  : "bg-zinc-800 text-amber-400 border border-zinc-700"
+                              }`}
+                            >
+                              <Check className="w-3 h-3 stroke-[3]" />
+                            </div>
+                            <span className="group-hover/item:text-white transition-colors">
+                              {feature}
+                            </span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Footer CTA */}
+                <div className="px-6 pb-6 sm:px-7 sm:pb-7 pt-2">
                   <Button
-                    className={`w-full font-semibold transition-all duration-300 group/btn overflow-hidden relative ${
-                      plan.popular
-                        ? "bg-gradient-to-r from-yellow-500 to-yellow-600 hover:from-yellow-400 hover:to-yellow-500 text-black shadow-lg shadow-yellow-500/20 hover:shadow-yellow-500/40"
-                        : "bg-zinc-800 hover:bg-zinc-700 text-white border border-zinc-700"
-                    }`}
-                    size="lg"
                     asChild
+                    size="lg"
+                    className={`w-full h-12 sm:h-13 rounded-xl font-bold text-sm tracking-wide transition-all duration-300 group/btn relative overflow-hidden ${
+                      plan.popular
+                        ? "bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-zinc-950 shadow-lg shadow-amber-500/25"
+                        : "bg-zinc-800 hover:bg-amber-500 text-white hover:text-zinc-950 border border-zinc-700 hover:border-amber-500"
+                    }`}
                   >
-                    <a href="#contact" className="flex items-center justify-center gap-2">
-                      {/* Shimmer sweep */}
-                      <span className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover/btn:translate-x-full transition-transform duration-700" />
-                      <span className="relative">Pilih Paket</span>
-                      <span className="group-hover/btn:translate-x-1 transition-transform relative">→</span>
-                    </a>
+                    <Link
+                      to={`/client/booking?plan=${encodeURIComponent(plan.name)}`}
+                      className="flex items-center justify-center gap-2"
+                    >
+                      <span>Pilih & Booking Paket</span>
+                      <ArrowRight className="w-4 h-4 group-hover/btn:translate-x-1 transition-transform" />
+                    </Link>
                   </Button>
                 </div>
               </Card>
@@ -214,36 +315,47 @@ const Pricing = () => {
           })}
         </div>
 
-        {/* ── Bottom Info ── */}
+        {/* ── Guarantee & Quick Action Banner ── */}
         <div
           ref={bottomRef as React.RefObject<HTMLDivElement>}
-          className={`mt-16 text-center transition-all duration-700 ${
-            bottomVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
+          className={`mt-16 max-w-4xl mx-auto transition-all duration-700 ${
+            bottomVisible
+              ? "opacity-100 translate-y-0"
+              : "opacity-0 translate-y-8"
           }`}
         >
-          <div className="inline-block bg-zinc-900 border border-zinc-800 rounded-2xl p-6 max-w-2xl hover:border-yellow-500/30 transition-colors animate-border-flow">
-            <p className="text-zinc-400 text-sm mb-3">
-              💡 <span className="text-white font-semibold">Tips:</span> Semua paket sudah termasuk konsultasi gratis dengan barber profesional kami
-            </p>
-            <p className="text-xs text-zinc-500">
-              Harga dapat berubah sewaktu-waktu. Hubungi kami untuk informasi promo terbaru!
-            </p>
-          </div>
+          <div className="bg-gradient-to-r from-zinc-900 via-zinc-900/95 to-zinc-900 border border-zinc-800 hover:border-amber-500/30 rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 transition-all shadow-xl">
+            <div className="flex items-start sm:items-center gap-4 text-left">
+              <div className="w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center flex-shrink-0 text-amber-400">
+                <ShieldCheck className="w-6 h-6" />
+              </div>
+              <div>
+                <h4 className="text-white font-bold text-base sm:text-lg">
+                  Bingung menentukan paket atau gaya rambut yang cocok?
+                </h4>
+                <p className="text-zinc-400 text-xs sm:text-sm mt-1">
+                  Setiap layanan sudah termasuk sesi konsultasi gratis bersama capster profesional kami.
+                </p>
+              </div>
+            </div>
 
-          <div className="mt-12">
-            <p className="text-zinc-400 mb-4">Tidak yakin paket mana yang cocok?</p>
-            <a
-              href="https://wa.me/6281234567890"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-500 hover:to-emerald-500
-                text-white font-semibold rounded-xl transition-all shadow-lg shadow-green-600/20 hover:shadow-green-600/40
-                hover:scale-105 group"
-            >
-              <Zap className="w-5 h-5 group-hover:animate-bounce" />
-              Coba Sistem Rekomendasi Kami
-              <span className="group-hover:translate-x-1 transition-transform">→</span>
-            </a>
+            <div className="flex flex-wrap sm:flex-nowrap items-center gap-3 w-full md:w-auto">
+              <Link
+                to="/client/booking"
+                className="flex-1 md:flex-initial inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-xs sm:text-sm transition-all whitespace-nowrap shadow-md shadow-amber-500/20"
+              >
+                <Zap className="w-4 h-4" />
+                Booking Langsung
+              </Link>
+              <a
+                href="https://wa.me/6281234567890"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex-1 md:flex-initial inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 font-semibold text-xs sm:text-sm border border-zinc-700 transition-all whitespace-nowrap"
+              >
+                Tanya via WhatsApp
+              </a>
+            </div>
           </div>
         </div>
       </div>

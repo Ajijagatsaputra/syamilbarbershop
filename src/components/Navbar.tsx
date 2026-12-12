@@ -183,19 +183,32 @@ const Navbar = () => {
                   </DropdownMenuTrigger>
                   <DropdownMenuContent className="w-56 bg-zinc-900 border-zinc-800 text-zinc-300">
                     <DropdownMenuLabel className="text-white">
-                      Akun Saya
+                      {user.name || "Akun Saya"}
                     </DropdownMenuLabel>
                     <div className="px-2 pb-2 text-xs text-zinc-500 truncate">
                       {user.email}
                     </div>
                     <DropdownMenuSeparator className="bg-zinc-800" />
-                    <DropdownMenuItem className="focus:bg-zinc-800 focus:text-amber-400 cursor-pointer">
+                    <DropdownMenuItem
+                      onClick={() => (window.location.href = "/client/dashboard")}
+                      className="focus:bg-zinc-800 focus:text-amber-400 cursor-pointer"
+                    >
+                      <Calendar className="mr-2 h-4 w-4" />
+                      <span>Dashboard Saya</span>
+                    </DropdownMenuItem>
+                    <DropdownMenuItem
+                      onClick={() => (window.location.href = "/client/booking")}
+                      className="focus:bg-zinc-800 focus:text-amber-400 cursor-pointer"
+                    >
+                      <Scissors className="mr-2 h-4 w-4" />
+                      <span>Buat Booking Baru</span>
+                    </DropdownMenuItem>
+                    <DropdownMenuItem
+                      onClick={() => (window.location.href = "/client/dashboard")}
+                      className="focus:bg-zinc-800 focus:text-amber-400 cursor-pointer"
+                    >
                       <User className="mr-2 h-4 w-4" />
                       <span>Profil Saya</span>
-                    </DropdownMenuItem>
-                    <DropdownMenuItem className="focus:bg-zinc-800 focus:text-amber-400 cursor-pointer">
-                      <Settings className="mr-2 h-4 w-4" />
-                      <span>Pengaturan</span>
                     </DropdownMenuItem>
                     <DropdownMenuSeparator className="bg-zinc-800" />
                     <DropdownMenuItem
@@ -326,7 +339,7 @@ const Navbar = () => {
                     )}
                   </div>
                 </div>
-                {isAdmin && (
+                {isAdmin ? (
                   <a
                     href="/admin"
                     onClick={closeMenu}
@@ -334,6 +347,15 @@ const Navbar = () => {
                   >
                     <User className="w-4 h-4" />
                     Dashboard Admin
+                  </a>
+                ) : (
+                  <a
+                    href="/client/dashboard"
+                    onClick={closeMenu}
+                    className="flex items-center justify-center gap-2 w-full py-3 mb-3 bg-gradient-to-r from-amber-500 to-orange-600 text-zinc-950 rounded-xl font-bold text-sm hover:from-amber-400 hover:to-orange-500 transition-all duration-300"
+                  >
+                    <Calendar className="w-4 h-4" />
+                    Dashboard Saya
                   </a>
                 )}
                 <Button

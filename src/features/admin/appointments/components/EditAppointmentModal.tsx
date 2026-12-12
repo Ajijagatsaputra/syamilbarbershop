@@ -115,27 +115,34 @@ export default function EditAppointmentModal({
 
   return (
     <Dialog open={open} onOpenChange={onClose}>
-      <DialogContent>
+      <DialogContent className="sm:max-w-md border-border/40 rounded-2xl bg-card shadow-elegant p-6">
         <form onSubmit={handleSubmit}>
-          <DialogHeader>
-            <DialogTitle>Edit Appointment</DialogTitle>
+          <DialogHeader className="pb-3 border-b border-border/20">
+            <DialogTitle className="text-base font-bold tracking-tight">
+              Edit Janji Temu
+            </DialogTitle>
           </DialogHeader>
 
           <div className="space-y-4 my-4">
-            <div>
-              <label className="text-sm font-medium">Customer Name</label>
+            <div className="space-y-1.5">
+              <label className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest block">
+                Nama Pelanggan
+              </label>
               <Input
-                placeholder="Customer Name"
+                placeholder="Nama Pelanggan"
                 value={formData.customer_name}
                 onChange={(e) =>
                   setFormData({ ...formData, customer_name: e.target.value })
                 }
                 required
+                className="bg-background border-border/40 rounded-xl text-xs focus-visible:ring-1 focus-visible:ring-amber-500 focus-visible:border-amber-500 transition duration-200"
               />
             </div>
 
-            <div>
-              <label className="text-sm font-medium">Customer Phone</label>
+            <div className="space-y-1.5">
+              <label className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest block">
+                Nomor Telepon
+              </label>
               <Input
                 placeholder="0812XXXXXXXX"
                 value={formData.customer_phone}
@@ -143,13 +150,16 @@ export default function EditAppointmentModal({
                   setFormData({ ...formData, customer_phone: e.target.value })
                 }
                 required
+                className="bg-background border-border/40 rounded-xl text-xs focus-visible:ring-1 focus-visible:ring-amber-500 focus-visible:border-amber-500 transition duration-200"
               />
             </div>
 
-            <div>
-              <label className="text-sm font-medium">Service</label>
+            <div className="space-y-1.5">
+              <label className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest block">
+                Layanan
+              </label>
               <select
-                className="w-full border rounded-md px-3 py-2 bg-background text-sm outline-none focus:border-amber-500"
+                className="w-full border border-border/40 rounded-xl px-3 py-2 bg-background text-xs outline-none focus:border-amber-500 transition duration-200"
                 value={formData.service_id}
                 onChange={(e) =>
                   setFormData({ ...formData, service_id: e.target.value })
@@ -165,8 +175,10 @@ export default function EditAppointmentModal({
             </div>
 
             <div className="grid grid-cols-2 gap-4">
-              <div>
-                <label className="text-sm font-medium">Date</label>
+              <div className="space-y-1.5">
+                <label className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest block">
+                  Tanggal
+                </label>
                 <Input
                   type="date"
                   value={formData.date}
@@ -174,11 +186,14 @@ export default function EditAppointmentModal({
                     setFormData({ ...formData, date: e.target.value })
                   }
                   required
+                  className="bg-background border-border/40 rounded-xl text-xs focus-visible:ring-1 focus-visible:ring-amber-500 focus-visible:border-amber-500 transition duration-200"
                 />
               </div>
 
-              <div>
-                <label className="text-sm font-medium">Time</label>
+              <div className="space-y-1.5">
+                <label className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest block">
+                  Jam
+                </label>
                 <Input
                   type="time"
                   value={formData.time}
@@ -186,15 +201,18 @@ export default function EditAppointmentModal({
                     setFormData({ ...formData, time: e.target.value })
                   }
                   required
+                  className="bg-background border-border/40 rounded-xl text-xs focus-visible:ring-1 focus-visible:ring-amber-500 focus-visible:border-amber-500 transition duration-200"
                 />
               </div>
             </div>
 
             <div className="grid grid-cols-2 gap-4">
-              <div>
-                <label className="text-sm font-medium">Status</label>
+              <div className="space-y-1.5">
+                <label className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest block">
+                  Status
+                </label>
                 <select
-                  className="w-full border rounded-md px-3 py-2 bg-background text-sm outline-none focus:border-amber-500"
+                  className="w-full border border-border/40 rounded-xl px-3 py-2 bg-background text-xs outline-none focus:border-amber-500 transition duration-200"
                   value={formData.status}
                   onChange={(e) =>
                     setFormData({ ...formData, status: e.target.value })
@@ -207,35 +225,44 @@ export default function EditAppointmentModal({
                 </select>
               </div>
 
-              <div>
-                <label className="text-sm font-medium">Payment Method</label>
+              <div className="space-y-1.5">
+                <label className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest block">
+                  Metode Pembayaran
+                </label>
                 <select
-                  className="w-full border rounded-md px-3 py-2 bg-background text-sm outline-none focus:border-amber-500"
+                  className="w-full border border-border/40 rounded-xl px-3 py-2 bg-background text-xs outline-none focus:border-amber-500 transition duration-200"
                   value={formData.payment_method}
                   onChange={(e) =>
                     setFormData({ ...formData, payment_method: e.target.value })
                   }
                 >
+                  <option value="qris">QRIS</option>
+                  <option value="dana">DANA</option>
+                  <option value="gopay">GoPay</option>
+                  <option value="ovo">OVO</option>
+                  <option value="transfer">Transfer Bank BCA</option>
                   <option value="Cash">Cash</option>
-                  <option value="DANA">DANA</option>
-                  <option value="OVO">OVO</option>
-                  <option value="GoPay">GoPay</option>
                 </select>
               </div>
             </div>
           </div>
 
-          <DialogFooter>
+          <DialogFooter className="gap-2 sm:gap-0 pt-3 border-t border-border/20">
             <Button
               type="button"
               variant="outline"
               onClick={onClose}
               disabled={isSubmitting}
+              className="rounded-xl text-xs border-border/40 hover:bg-muted"
             >
-              Cancel
+              Batal
             </Button>
-            <Button type="submit" disabled={isSubmitting}>
-              {isSubmitting ? "Updating..." : "Update"}
+            <Button
+              type="submit"
+              disabled={isSubmitting}
+              className="bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white rounded-xl text-xs shadow-md transition duration-200"
+            >
+              {isSubmitting ? "Memperbarui..." : "Perbarui"}
             </Button>
           </DialogFooter>
         </form>

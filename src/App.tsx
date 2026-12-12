@@ -12,6 +12,7 @@ import RegisterPage from "./pages/auth/register";
 
 import { adminRoutes } from "@/features/admin";
 import FormBookingPage from "./features/client/booking/FormBookingPage";
+import CustomerDashboardPage from "./features/client/dashboard/CustomerDashboardPage";
 
 const queryClient = new QueryClient();
 
@@ -39,9 +40,9 @@ const App = () => (
           <Route path="/" element={<Index />} />
           <Route path="/owner" element={<Owner />} />
           <Route path="/auth/login" element={<LoginPage />} />
-          register
           <Route path="/auth/register" element={<RegisterPage />} />
           <Route path="/client/booking" element={<FormBookingPage />} />
+          <Route path="/client/dashboard" element={<CustomerDashboardPage />} />
           {/* Admin (feature-based) */}
           {adminRoutes}
           {/* Fallback */}

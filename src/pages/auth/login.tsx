@@ -7,6 +7,8 @@ import {
   Scissors,
   ArrowLeft,
   AlertCircle,
+  CheckCircle2,
+  X,
 } from "lucide-react";
 import { toast } from "sonner";
 import { z } from "zod";
@@ -64,14 +66,51 @@ export default function LoginPage() {
           localStorage.setItem("token", token);
           localStorage.setItem("user", JSON.stringify(user));
 
-          toast.success('Login Berhasil! 🎉', {
+          toast.custom((id) => (
+            <div
+              role="status"
+              className="relative w-[min(420px,calc(100vw-2rem))] overflow-hidden rounded-2xl border border-amber-400/25 bg-[#171615] p-4 text-left text-white shadow-[0_18px_60px_rgba(0,0,0,0.5)]"
+            >
+              <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-amber-400 to-transparent" />
+              <div className="flex items-start gap-3">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-amber-400/10 ring-1 ring-amber-400/20">
+                  <CheckCircle2 className="h-6 w-6 text-amber-400" />
+                </div>
+                <div className="min-w-0 flex-1 pt-0.5">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <p className="text-sm font-semibold tracking-wide">
+                      Login berhasil
+                    </p>
+                    <span className="rounded-full bg-amber-400/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-amber-300">
+                      {user.role === "admin" ? "Admin" : "Pelanggan"}
+                    </span>
+                  </div>
+                  <p className="mt-1 text-sm text-zinc-300">
+                    Selamat datang kembali,{" "}
+                    <span className="font-medium text-white">{user.name}</span>
+                  </p>
+                  <p className="mt-0.5 text-xs text-zinc-500">
+                    Anda akan segera diarahkan ke dashboard.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  aria-label="Tutup notifikasi"
+                  onClick={() => toast.dismiss(id)}
+                  className="rounded-lg p-1 text-zinc-500 transition hover:bg-white/10 hover:text-white"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
+            </div>
+          ), {
             id: toastId,
-            description: `Selamat datang kembali, ${user.name}! Anda akan diarahkan segera.`,
             duration: 3000,
           });
 
           setTimeout(() => {
-            window.location.href = user.role === "admin" ? "/admin" : "/";
+            window.location.href =
+              user.role === "admin" ? "/admin" : "/client/dashboard";
           }, 1500);
         })
         .catch((error) => {

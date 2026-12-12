@@ -6,6 +6,7 @@ import {
   DialogFooter,
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
+import { Trash2 } from "lucide-react";
 
 type Props = {
   open: boolean;
@@ -20,23 +21,35 @@ export default function DeleteAppointmentModal({
 }: Props) {
   return (
     <Dialog open={open} onOpenChange={onClose}>
-      <DialogContent>
+      <DialogContent className="sm:max-w-md border-border/40 rounded-2xl bg-card shadow-elegant p-6 text-xs">
         <DialogHeader>
-          <DialogTitle className="text-red-600">
-            Delete Appointment
+          <DialogTitle className="flex items-center gap-2.5 text-lg font-bold text-rose-500">
+            <div className="w-10 h-10 bg-rose-500/10 rounded-xl flex items-center justify-center shrink-0">
+              <Trash2 className="h-5 w-5 text-rose-500" />
+            </div>
+            Hapus Janji Temu
           </DialogTitle>
         </DialogHeader>
 
-        <p className="text-sm text-muted-foreground">
-          Are you sure you want to delete this appointment?
+        <p className="text-xs text-muted-foreground my-3">
+          Apakah Anda yakin ingin menghapus janji temu ini? Tindakan ini tidak
+          dapat dibatalkan.
         </p>
 
-        <DialogFooter>
-          <Button variant="outline" onClick={onClose}>
-            Cancel
+        <DialogFooter className="gap-2 sm:gap-0 pt-3 border-t border-border/20">
+          <Button
+            variant="outline"
+            onClick={onClose}
+            className="rounded-xl text-xs border-border/40 hover:bg-muted"
+          >
+            Batal
           </Button>
-          <Button variant="destructive" onClick={onConfirm}>
-            Delete
+          <Button
+            variant="destructive"
+            onClick={onConfirm}
+            className="bg-gradient-to-r from-rose-500 to-rose-600 hover:from-rose-600 hover:to-rose-700 text-white rounded-xl text-xs shadow-md transition duration-200"
+          >
+            Hapus
           </Button>
         </DialogFooter>
       </DialogContent>

@@ -63,6 +63,7 @@ export default function RegisterPage() {
         .post("/register", {
           name: formData.name,
           email: formData.email,
+          phone: formData.phone,
           password: formData.password,
         })
         .then((response) => {
@@ -78,7 +79,7 @@ export default function RegisterPage() {
           });
 
           setTimeout(() => {
-            window.location.href = "/client/booking";
+            window.location.href = "/client/dashboard";
           }, 1500);
         })
         .catch((error) => {

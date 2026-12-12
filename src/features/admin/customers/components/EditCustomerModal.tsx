@@ -52,7 +52,8 @@ export default function EditCustomerModal({
     }
 
     setIsSubmitting(true);
-    api.put(`/customers/${customer.id}`, formData)
+    api
+      .put(`/customers/${customer.id}`, formData)
       .then(() => {
         toast.success("Pelanggan berhasil diperbarui!");
         if (onSuccess) onSuccess();
@@ -60,7 +61,8 @@ export default function EditCustomerModal({
       })
       .catch((err) => {
         console.error("Error updating customer:", err);
-        const errMsg = err.response?.data?.error || "Gagal memperbarui pelanggan";
+        const errMsg =
+          err.response?.data?.error || "Gagal memperbarui pelanggan";
         toast.error(errMsg);
       })
       .finally(() => {
@@ -70,50 +72,77 @@ export default function EditCustomerModal({
 
   return (
     <Dialog open={open} onOpenChange={onClose}>
-      <DialogContent>
+      <DialogContent className="sm:max-w-md border-border/40 rounded-2xl bg-card shadow-elegant p-6">
         <form onSubmit={handleSubmit}>
-          <DialogHeader>
-            <DialogTitle>Edit Customer</DialogTitle>
+          <DialogHeader className="pb-3 border-b border-border/20">
+            <DialogTitle className="text-base font-bold tracking-tight">
+              Edit Pelanggan
+            </DialogTitle>
           </DialogHeader>
 
           <div className="space-y-4 my-4">
-            <div>
-              <label className="text-sm font-medium">Full Name</label>
+            <div className="space-y-1.5">
+              <label className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest block">
+                Nama Lengkap
+              </label>
               <Input
-                placeholder="Full Name"
+                placeholder="Ahmad Rizki"
                 value={formData.name}
-                onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                onChange={(e) =>
+                  setFormData({ ...formData, name: e.target.value })
+                }
                 required
+                className="bg-background border-border/40 rounded-xl text-xs focus-visible:ring-1 focus-visible:ring-purple-500 focus-visible:border-purple-500 transition duration-200"
               />
             </div>
 
-            <div>
-              <label className="text-sm font-medium">Email Address</label>
+            <div className="space-y-1.5">
+              <label className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest block">
+                Alamat Email
+              </label>
               <Input
                 type="email"
-                placeholder="Email Address"
+                placeholder="nama@email.com"
                 value={formData.email}
-                onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                onChange={(e) =>
+                  setFormData({ ...formData, email: e.target.value })
+                }
+                className="bg-background border-border/40 rounded-xl text-xs focus-visible:ring-1 focus-visible:ring-purple-500 focus-visible:border-purple-500 transition duration-200"
               />
             </div>
 
-            <div>
-              <label className="text-sm font-medium">Phone Number</label>
+            <div className="space-y-1.5">
+              <label className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest block">
+                Nomor Telepon
+              </label>
               <Input
-                placeholder="Phone Number"
+                placeholder="0812XXXXXXXX"
                 value={formData.phone}
-                onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                onChange={(e) =>
+                  setFormData({ ...formData, phone: e.target.value })
+                }
                 required
+                className="bg-background border-border/40 rounded-xl text-xs focus-visible:ring-1 focus-visible:ring-purple-500 focus-visible:border-purple-500 transition duration-200"
               />
             </div>
           </div>
 
-          <DialogFooter>
-            <Button type="button" variant="outline" onClick={onClose} disabled={isSubmitting}>
-              Cancel
+          <DialogFooter className="gap-2 sm:gap-0 pt-3 border-t border-border/20">
+            <Button
+              type="button"
+              variant="outline"
+              onClick={onClose}
+              disabled={isSubmitting}
+              className="rounded-xl text-xs border-border/40 hover:bg-muted"
+            >
+              Batal
             </Button>
-            <Button type="submit" disabled={isSubmitting}>
-              {isSubmitting ? "Updating..." : "Update"}
+            <Button
+              type="submit"
+              disabled={isSubmitting}
+              className="bg-gradient-to-r from-purple-500 to-indigo-600 hover:from-purple-600 hover:to-indigo-700 text-white rounded-xl text-xs shadow-md transition duration-200"
+            >
+              {isSubmitting ? "Memperbarui..." : "Perbarui"}
             </Button>
           </DialogFooter>
         </form>

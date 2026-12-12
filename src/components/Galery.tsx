@@ -25,7 +25,7 @@ const galleryItems = [
       "Potongan rambut klasik dengan teknik modern dan presisi tinggi untuk hasil sempurna",
     image: haircutImg,
     duration: "45 menit",
-    price: "50K",
+    price: "50.000",
     rating: 4.9,
     popular: true,
   },
@@ -35,7 +35,7 @@ const galleryItems = [
       "Perawatan jenggot lengkap dengan trimming dan shaving profesional",
     image: beardImg,
     duration: "30 menit",
-    price: "35K",
+    price: "35.000",
     rating: 4.8,
   },
   {
@@ -44,7 +44,7 @@ const galleryItems = [
       "Styling rambut dengan produk premium untuk tampilan yang menawan",
     image: stylingImg,
     duration: "30 menit",
-    price: "40K",
+    price: "40.000",
     rating: 4.7,
   },
   {
@@ -52,7 +52,7 @@ const galleryItems = [
     description: "Perawatan rambut dan kulit kepala untuk kesehatan optimal",
     image: treatmentImg,
     duration: "60 menit",
-    price: "100K",
+    price: "100.000",
     rating: 4.9,
   },
   {
@@ -60,7 +60,7 @@ const galleryItems = [
     description: "Perawatan wajah untuk kulit yang sehat dan segar",
     image: facialImg,
     duration: "45 menit",
-    price: "75K",
+    price: "75.000",
     rating: 4.6,
   },
   {
@@ -68,19 +68,43 @@ const galleryItems = [
     description: "Pewarnaan rambut profesional dengan hasil natural",
     image: coloringImg,
     duration: "90 menit",
-    price: "150K",
+    price: "150.000",
     rating: 4.8,
   },
 ];
 
 const Gallery = () => {
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
+  const [tilt, setTilt] = useState<{
+    x: number;
+    y: number;
+    index: number | null;
+  }>({ x: 0, y: 0, index: null });
   const { ref: headRef, isVisible: headVisible } = useScrollAnimation({
     threshold: 0.3,
   });
   const { ref: gridRef, isVisible: gridVisible } = useScrollAnimation({
     threshold: 0.05,
   });
+
+  const handleMouseMove = (
+    e: React.MouseEvent<HTMLDivElement>,
+    idx: number,
+  ) => {
+    const card = e.currentTarget;
+    const box = card.getBoundingClientRect();
+    const x = e.clientX - box.left - box.width / 2;
+    const y = e.clientY - box.top - box.height / 2;
+    const rotateX = -(y / (box.height / 2)) * 10;
+    const rotateY = (x / (box.width / 2)) * 10;
+    setTilt({ x: rotateY, y: rotateX, index: idx });
+    setHoveredIndex(idx);
+  };
+
+  const handleMouseLeave = () => {
+    setTilt({ x: 0, y: 0, index: null });
+    setHoveredIndex(null);
+  };
 
   return (
     <section
@@ -135,16 +159,21 @@ const Gallery = () => {
           {galleryItems.map((item, index) => (
             <Card
               key={index}
-              onMouseEnter={() => setHoveredIndex(index)}
-              onMouseLeave={() => setHoveredIndex(null)}
+              onMouseMove={(e) => handleMouseMove(e, index)}
+              onMouseLeave={handleMouseLeave}
               className={`group relative overflow-hidden bg-zinc-900 border-2 border-zinc-800 
-                hover:border-yellow-500 transition-all duration-500 hover:scale-[1.03] 
-                hover:shadow-2xl hover:shadow-yellow-500/20
+                hover:border-yellow-500 transition-all duration-300
+                hover:shadow-[0_20px_50px_rgba(251,191,36,0.15)]
                 ${gridVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-12"}
               `}
               style={{
-                transitionDelay: `${index * 0.1}s`,
-                transitionDuration: "0.6s",
+                transitionDelay:
+                  tilt.index === index ? "0s" : `${index * 0.1}s`,
+                transitionDuration: tilt.index === index ? "0.1s" : "0.6s",
+                transform:
+                  tilt.index === index
+                    ? `perspective(1000px) rotateX(${tilt.y}deg) rotateY(${tilt.x}deg) scale3d(1.04, 1.04, 1.04)`
+                    : undefined,
               }}
             >
               {/* Popular Badge */}
